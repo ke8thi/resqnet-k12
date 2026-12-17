@@ -157,10 +157,3 @@ flowchart TB
     end
 ```
 
-## Dashboard Screenshots
-
-### Desktop View
-![ResQNet Desktop Dashboard](screenshots/resqnet-desktop.png)
-
-### Mobile View
-![ResQNet Mobile Dashboard](screenshots/resqnet-mobile.png)
