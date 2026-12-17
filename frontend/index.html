@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResQNet | Emergency Response Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <h2 class="logo">🚨 ResQNet</h2>
+        <p class="subtitle">Emergency Response Platform</p>
+
+        <nav>
+            <a class="active" href="#overview">Dashboard</a>
+            <a href="#incidents">Incidents</a>
+            <a href="#teams">Rescue Teams</a>
+            <a href="#resources">Resources</a>
+            <a href="#alerts">Alerts</a>
+            <a href="#volunteers">Volunteers</a>
+            <a href="#shelters">Shelters</a>
+            <a href="#analytics">Analytics</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Emergency Command Center</h1>
+                <p>Real-time emergency response monitoring</p>
+            </div>
+            <div class="status">
+                <span class="status-dot"></span>
+                System Online
+            </div>
+        </header>
+
+        <section id="overview">
+            <h2>Dashboard Overview</h2>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <p>Total Incidents</p>
+                    <h2 id="incident-count">--</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Rescue Teams</p>
+                    <h2 id="team-count">--</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Resources</p>
+                    <h2 id="resource-count">--</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Volunteers</p>
+                    <h2 id="volunteer-count">--</h2>
+                </div>
+            </div>
+        </section>
+
+        <section id="incidents" class="data-section">
+            <h2>Recent Incidents</h2>
+            <div id="incident-data" class="data-card">
+                Loading incidents...
+            </div>
+        </section>
+
+        <section id="teams" class="data-section">
+            <h2>Rescue Teams</h2>
+            <div id="team-data" class="data-card">
+                Loading teams...
+            </div>
+        </section>
+
+        <section id="resources" class="data-section">
+            <h2>Available Resources</h2>
+            <div id="resource-data" class="data-card">
+                Loading resources...
+            </div>
+        </section>
+
+        <section id="alerts" class="data-section">
+            <h2>Emergency Alerts</h2>
+            <div id="alert-data" class="data-card">
+                Loading alerts...
+            </div>
+        </section>
+
+        <section id="volunteers" class="data-section">
+            <h2>Volunteers</h2>
+            <div id="volunteer-data" class="data-card">
+                Loading volunteers...
+            </div>
+        </section>
+
+        <section id="shelters" class="data-section">
+            <h2>Emergency Shelters</h2>
+            <div id="shelter-data" class="data-card">
+                Loading shelters...
+            </div>
+        </section>
+
+        <section id="analytics" class="data-section">
+            <h2>Analytics</h2>
+            <div id="analytics-data" class="data-card">
+                Loading analytics...
+            </div>
+        </section>
+
+        <footer>
+            ResQNet Emergency Response Platform | 12 Microservices
+        </footer>
+
+    </main>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

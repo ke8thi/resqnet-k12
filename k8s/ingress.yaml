@@ -15,6 +15,7 @@ spec:
                 name: incident-service
                 port:
                   number: 8001
+
           - path: /users
             pathType: Prefix
             backend:
@@ -22,6 +23,7 @@ spec:
                 name: user-service
                 port:
                   number: 8002
+
           - path: /locations
             pathType: Prefix
             backend:
@@ -29,6 +31,7 @@ spec:
                 name: location-service
                 port:
                   number: 8003
+
           - path: /teams
             pathType: Prefix
             backend:
@@ -36,6 +39,7 @@ spec:
                 name: team-service
                 port:
                   number: 8004
+
           - path: /resources
             pathType: Prefix
             backend:
@@ -43,6 +47,7 @@ spec:
                 name: resource-service
                 port:
                   number: 8005
+
           - path: /alerts
             pathType: Prefix
             backend:
@@ -50,6 +55,7 @@ spec:
                 name: alert-service
                 port:
                   number: 8006
+
           - path: /assignments
             pathType: Prefix
             backend:
@@ -57,6 +63,7 @@ spec:
                 name: assignment-service
                 port:
                   number: 8007
+
           - path: /tracking
             pathType: Prefix
             backend:
@@ -64,6 +71,7 @@ spec:
                 name: tracking-service
                 port:
                   number: 8008
+
           - path: /reports
             pathType: Prefix
             backend:
@@ -71,6 +79,7 @@ spec:
                 name: report-service
                 port:
                   number: 8009
+
           - path: /analytics
             pathType: Prefix
             backend:
@@ -78,6 +87,7 @@ spec:
                 name: analytics-service
                 port:
                   number: 8010
+
           - path: /shelters
             pathType: Prefix
             backend:
@@ -85,6 +95,7 @@ spec:
                 name: shelter-service
                 port:
                   number: 8011
+
           - path: /volunteers
             pathType: Prefix
             backend:
@@ -92,3 +103,11 @@ spec:
                 name: volunteer-service
                 port:
                   number: 8012
+
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: frontend-service
+                port:
+                  number: 80
