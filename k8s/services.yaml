@@ -1,0 +1,155 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: incident-service
+  namespace: resqnet-k12
+spec:
+  type: ClusterIP
+  selector:
+    app: incident
+  ports:
+    - port: 8001
+      targetPort: 8001
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: user-service
+  namespace: resqnet-k12
+spec:
+  type: ClusterIP
+  selector:
+    app: user
+  ports:
+    - port: 8002
+      targetPort: 8002
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: location-service
+  namespace: resqnet-k12
+spec:
+  type: ClusterIP
+  selector:
+    app: location
+  ports:
+    - port: 8003
+      targetPort: 8003
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: team-service
+  namespace: resqnet-k12
+spec:
+  type: ClusterIP
+  selector:
+    app: team
+  ports:
+    - port: 8004
+      targetPort: 8004
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: resource-service
+  namespace: resqnet-k12
+spec:
+  type: ClusterIP
+  selector:
+    app: resource
+  ports:
+    - port: 8005
+      targetPort: 8005
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: alert-service
+  namespace: resqnet-k12
+spec:
+  type: ClusterIP
+  selector:
+    app: alert
+  ports:
+    - port: 8006
+      targetPort: 8006
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: assignment-service
+  namespace: resqnet-k12
+spec:
+  type: ClusterIP
+  selector:
+    app: assignment
+  ports:
+    - port: 8007
+      targetPort: 8007
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tracking-service
+  namespace: resqnet-k12
+spec:
+  type: ClusterIP
+  selector:
+    app: tracking
+  ports:
+    - port: 8008
+      targetPort: 8008
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: report-service
+  namespace: resqnet-k12
+spec:
+  type: ClusterIP
+  selector:
+    app: report
+  ports:
+    - port: 8009
+      targetPort: 8009
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: analytics-service
+  namespace: resqnet-k12
+spec:
+  type: ClusterIP
+  selector:
+    app: analytics
+  ports:
+    - port: 8010
+      targetPort: 8010
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: shelter-service
+  namespace: resqnet-k12
+spec:
+  type: ClusterIP
+  selector:
+    app: shelter
+  ports:
+    - port: 8011
+      targetPort: 8011
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: volunteer-service
+  namespace: resqnet-k12
+spec:
+  type: ClusterIP
+  selector:
+    app: volunteer
+  ports:
+    - port: 8012
+      targetPort: 8012

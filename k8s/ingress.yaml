@@ -1,0 +1,94 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: resqnet-ingress
+  namespace: resqnet-k12
+spec:
+  ingressClassName: traefik
+  rules:
+    - http:
+        paths:
+          - path: /incidents
+            pathType: Prefix
+            backend:
+              service:
+                name: incident-service
+                port:
+                  number: 8001
+          - path: /users
+            pathType: Prefix
+            backend:
+              service:
+                name: user-service
+                port:
+                  number: 8002
+          - path: /locations
+            pathType: Prefix
+            backend:
+              service:
+                name: location-service
+                port:
+                  number: 8003
+          - path: /teams
+            pathType: Prefix
+            backend:
+              service:
+                name: team-service
+                port:
+                  number: 8004
+          - path: /resources
+            pathType: Prefix
+            backend:
+              service:
+                name: resource-service
+                port:
+                  number: 8005
+          - path: /alerts
+            pathType: Prefix
+            backend:
+              service:
+                name: alert-service
+                port:
+                  number: 8006
+          - path: /assignments
+            pathType: Prefix
+            backend:
+              service:
+                name: assignment-service
+                port:
+                  number: 8007
+          - path: /tracking
+            pathType: Prefix
+            backend:
+              service:
+                name: tracking-service
+                port:
+                  number: 8008
+          - path: /reports
+            pathType: Prefix
+            backend:
+              service:
+                name: report-service
+                port:
+                  number: 8009
+          - path: /analytics
+            pathType: Prefix
+            backend:
+              service:
+                name: analytics-service
+                port:
+                  number: 8010
+          - path: /shelters
+            pathType: Prefix
+            backend:
+              service:
+                name: shelter-service
+                port:
+                  number: 8011
+          - path: /volunteers
+            pathType: Prefix
+            backend:
+              service:
+                name: volunteer-service
+                port:
+                  number: 8012

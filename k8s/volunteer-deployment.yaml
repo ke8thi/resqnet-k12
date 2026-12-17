@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: volunteer-deployment
+  namespace: resqnet-k12
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: volunteer
+  template:
+    metadata:
+      labels:
+        app: volunteer
+    spec:
+      containers:
+        - name: volunteer
+          image: keer24s/resqnet-volunteer:v1
+          ports:
+            - containerPort: 8012
+

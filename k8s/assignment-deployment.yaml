@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: assignment-deployment
+  namespace: resqnet-k12
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: assignment
+  template:
+    metadata:
+      labels:
+        app: assignment
+    spec:
+      containers:
+        - name: assignment
+          image: keer24s/resqnet-assignment:v1
+          ports:
+            - containerPort: 8007

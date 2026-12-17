@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shelter-deployment
+  namespace: resqnet-k12
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: shelter
+  template:
+    metadata:
+      labels:
+        app: shelter
+    spec:
+      containers:
+        - name: shelter
+          image: keer24s/resqnet-shelter:v1
+          ports:
+            - containerPort: 8011

@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: team-deployment
+  namespace: resqnet-k12
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: team
+  template:
+    metadata:
+      labels:
+        app: team
+    spec:
+      containers:
+        - name: team
+          image: keer24s/resqnet-team:v1
+          ports:
+            - containerPort: 8004
