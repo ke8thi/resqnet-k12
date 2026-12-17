@@ -110,3 +110,57 @@ GitHub: https://github.com/ke8thi/resqnet-k12
 Docker Hub: https://hub.docker.com/u/keer24s
 Disclaimer
 This is an educational portfolio project using sample application data. It is not a production-ready emergency dispatch system.
+
+## System Architecture
+
+```mermaid
+flowchart TB
+    U[User / Browser]
+    AWS[AWS EC2 - Ubuntu]
+    T[Traefik Ingress Controller]
+    F[Frontend Dashboard - Nginx]
+
+    U --> AWS
+    AWS --> T
+    T -->|/| F
+
+    T --> I[Incident Service]
+    T --> US[User Service]
+    T --> L[Location Service]
+    T --> RT[Rescue Team Service]
+    T --> R[Resource Service]
+    T --> A[Alert Service]
+    T --> AS[Assignment Service]
+    T --> TR[Tracking Service]
+    T --> RP[Report Service]
+    T --> AN[Analytics Service]
+    T --> SH[Shelter Service]
+    T --> V[Volunteer Service]
+
+    F -. API requests .-> T
+
+    subgraph K3S[K3s Kubernetes Cluster]
+        T
+        F
+        I
+        US
+        L
+        RT
+        R
+        A
+        AS
+        TR
+        RP
+        AN
+        SH
+        V
+    end
+```
+
+## Dashboard Screenshots
+
+### Desktop View
+![ResQNet Desktop Dashboard](screenshots/resqnet-desktop.png)
+
+### Mobile View
+![ResQNet Mobile Dashboard](screenshots/resqnet-mobile.png)
