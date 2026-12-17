@@ -3,124 +3,177 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ResQNet | Emergency Response Dashboard</title>
+    <meta name="theme-color" content="#0b1220">
+    <meta name="description" content="ResQNet Emergency Response Operations Center">
+    <title>ResQNet | Operations Center</title>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
 </head>
 <body>
 
-<div class="app-container">
+<div class="app-shell">
 
     <aside class="sidebar">
-        <h2 class="logo">🚨 ResQNet</h2>
-        <p class="subtitle">Emergency Response Platform</p>
+        <a class="brand" href="#overview">
+            <div class="brand-icon">R</div>
+            <div>
+                <h2>ResQNet</h2>
+                <span>RESPONSE SYSTEMS</span>
+            </div>
+        </a>
 
-        <nav>
-            <a class="active" href="#overview">Dashboard</a>
-            <a href="#incidents">Incidents</a>
-            <a href="#teams">Rescue Teams</a>
-            <a href="#resources">Resources</a>
-            <a href="#alerts">Alerts</a>
-            <a href="#volunteers">Volunteers</a>
-            <a href="#shelters">Shelters</a>
-            <a href="#analytics">Analytics</a>
+        <div class="nav-label">WORKSPACE</div>
+        <nav class="navigation">
+            <a class="nav-link active" href="#overview"><span>◈</span> Overview</a>
+            <a class="nav-link" href="#incidents"><span>◉</span> Incidents</a>
+            <a class="nav-link" href="#teams"><span>♧</span> Rescue Teams</a>
+            <a class="nav-link" href="#resources"><span>▦</span> Resources</a>
+            <a class="nav-link" href="#alerts"><span>♢</span> Alerts</a>
+            <a class="nav-link" href="#volunteers"><span>♙</span> Volunteers</a>
+            <a class="nav-link" href="#shelters"><span>⌂</span> Shelters</a>
+            <a class="nav-link" href="#analytics"><span>▥</span> Analytics</a>
         </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-card">
+                <span class="online-dot"></span>
+                <div>
+                    <strong>System operational</strong>
+                    <small>All services monitored</small>
+                </div>
+            </div>
+            <div class="sidebar-footer">RESQNET PLATFORM · 2026</div>
+        </div>
     </aside>
 
     <main class="main-content">
 
         <header class="topbar">
-            <div>
-                <h1>Emergency Command Center</h1>
-                <p>Real-time emergency response monitoring</p>
-            </div>
-            <div class="status">
-                <span class="status-dot"></span>
-                System Online
+            <div class="breadcrumb">Workspace <span>/</span> Overview</div>
+            <div class="topbar-right">
+                <span class="live-indicator"><i></i> LIVE SYSTEM</span>
+                <div class="profile">
+                    <div class="avatar">RC</div>
+                    <div class="profile-info">
+                        <strong>Response Center</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
             </div>
         </header>
 
-        <section id="overview">
-            <h2>Dashboard Overview</h2>
+        <section class="welcome-section" id="overview">
+            <div>
+                <div class="eyebrow">EMERGENCY OPERATIONS PLATFORM</div>
+                <h1>Command <span>Center.</span></h1>
+                <p>Monitor incidents, coordinate response teams and manage emergency resources from one place.</p>
+            </div>
+            <div class="welcome-status">
+                <span class="online-dot"></span>
+                All systems operational
+            </div>
+        </section>
 
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <p>Total Incidents</p>
-                    <h2 id="incident-count">--</h2>
+        <section class="stats-grid">
+            <article class="stat-card">
+                <div class="stat-top"><span>ACTIVE INCIDENTS</span><span class="stat-icon red">!</span></div>
+                <h2 id="incident-count">--</h2>
+                <p>Incident records</p>
+                <div class="stat-line red-line"></div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top"><span>RESCUE TEAMS</span><span class="stat-icon blue">♧</span></div>
+                <h2 id="team-count">--</h2>
+                <p>Registered teams</p>
+                <div class="stat-line blue-line"></div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top"><span>AVAILABLE RESOURCES</span><span class="stat-icon cyan">▦</span></div>
+                <h2 id="resource-count">--</h2>
+                <p>Resource records</p>
+                <div class="stat-line cyan-line"></div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top"><span>VOLUNTEERS</span><span class="stat-icon purple">♙</span></div>
+                <h2 id="volunteer-count">--</h2>
+                <p>Registered volunteers</p>
+                <div class="stat-line purple-line"></div>
+            </article>
+        </section>
+
+        <div class="section-heading">
+            <div>
+                <div class="eyebrow">OPERATIONS OVERVIEW</div>
+                <h2>Management Console</h2>
+            </div>
+            <span class="section-tag">API CONNECTED</span>
+        </div>
+
+        <section class="content-grid">
+
+            <article class="panel wide-panel" id="incidents">
+                <div class="panel-header">
+                    <div><span class="panel-symbol red">◉</span><h3>Incident Management</h3></div>
+                    <span class="panel-subtitle">LIVE DATA</span>
                 </div>
+                <div class="panel-body" id="incident-data"><p class="loading">Loading incident data...</p></div>
+            </article>
 
-                <div class="stat-card">
-                    <p>Rescue Teams</p>
-                    <h2 id="team-count">--</h2>
+            <article class="panel" id="teams">
+                <div class="panel-header">
+                    <div><span class="panel-symbol blue">♧</span><h3>Rescue Teams</h3></div>
                 </div>
+                <div class="panel-body" id="team-data"><p class="loading">Loading team data...</p></div>
+            </article>
 
-                <div class="stat-card">
-                    <p>Resources</p>
-                    <h2 id="resource-count">--</h2>
+            <article class="panel" id="resources">
+                <div class="panel-header">
+                    <div><span class="panel-symbol cyan">▦</span><h3>Resources</h3></div>
                 </div>
+                <div class="panel-body" id="resource-data"><p class="loading">Loading resources...</p></div>
+            </article>
 
-                <div class="stat-card">
-                    <p>Volunteers</p>
-                    <h2 id="volunteer-count">--</h2>
+            <article class="panel" id="alerts">
+                <div class="panel-header">
+                    <div><span class="panel-symbol red">♢</span><h3>Emergency Alerts</h3></div>
                 </div>
-            </div>
+                <div class="panel-body" id="alert-data"><p class="loading">Loading alerts...</p></div>
+            </article>
+
+            <article class="panel" id="volunteers">
+                <div class="panel-header">
+                    <div><span class="panel-symbol purple">♙</span><h3>Volunteers</h3></div>
+                </div>
+                <div class="panel-body" id="volunteer-data"><p class="loading">Loading volunteers...</p></div>
+            </article>
+
+            <article class="panel" id="shelters">
+                <div class="panel-header">
+                    <div><span class="panel-symbol green">⌂</span><h3>Shelter Network</h3></div>
+                </div>
+                <div class="panel-body" id="shelter-data"><p class="loading">Loading shelters...</p></div>
+            </article>
+
+            <article class="panel wide-panel" id="analytics">
+                <div class="panel-header">
+                    <div><span class="panel-symbol cyan">▥</span><h3>Operational Analytics</h3></div>
+                    <span class="panel-subtitle">INSIGHTS</span>
+                </div>
+                <div class="panel-body" id="analytics-data"><p class="loading">Loading analytics...</p></div>
+            </article>
+
         </section>
 
-        <section id="incidents" class="data-section">
-            <h2>Recent Incidents</h2>
-            <div id="incident-data" class="data-card">
-                Loading incidents...
-            </div>
-        </section>
-
-        <section id="teams" class="data-section">
-            <h2>Rescue Teams</h2>
-            <div id="team-data" class="data-card">
-                Loading teams...
-            </div>
-        </section>
-
-        <section id="resources" class="data-section">
-            <h2>Available Resources</h2>
-            <div id="resource-data" class="data-card">
-                Loading resources...
-            </div>
-        </section>
-
-        <section id="alerts" class="data-section">
-            <h2>Emergency Alerts</h2>
-            <div id="alert-data" class="data-card">
-                Loading alerts...
-            </div>
-        </section>
-
-        <section id="volunteers" class="data-section">
-            <h2>Volunteers</h2>
-            <div id="volunteer-data" class="data-card">
-                Loading volunteers...
-            </div>
-        </section>
-
-        <section id="shelters" class="data-section">
-            <h2>Emergency Shelters</h2>
-            <div id="shelter-data" class="data-card">
-                Loading shelters...
-            </div>
-        </section>
-
-        <section id="analytics" class="data-section">
-            <h2>Analytics</h2>
-            <div id="analytics-data" class="data-card">
-                Loading analytics...
-            </div>
-        </section>
-
-        <footer>
-            ResQNet Emergency Response Platform | 12 Microservices
+        <footer class="page-footer">
+            <span><strong>ResQNet</strong> Emergency Response Platform</span>
+            <span>Built with Docker · Kubernetes · AWS</span>
         </footer>
 
     </main>
 </div>
 
-<script src="js/app.js"></script>
 </body>
 </html>
